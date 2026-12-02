@@ -267,18 +267,17 @@ public static class CotizadorEnvios
 
     private static string NormalizarTexto(string texto)
     {
-        string limpio = string.Join(" ", texto.Split(' ', StringSplitOptions.RemoveEmptyEntries));
-        string normalizado = limpio.ToLower().Normalize(NormalizationForm.FormD);
-        StringBuilder sb = new StringBuilder();
+        if (string.IsNullOrWhiteSpace(texto)) return "";
 
-        foreach (char c in normalizado)
+        string limpio = texto.Trim();
+        string[] partes = limpio.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+        for (int i = 0; i < partes.Length; i++)
         {
-            if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
-            {
-                sb.Append(c);
-            }
+            string palabra = partes[i].ToLowerInvariant();
+            partes[i] = char.ToUpperInvariant(palabra[0]) + palabra.Substring(1);
         }
 
-        return sb.ToString().Normalize(NormalizationForm.FormC);
+        return string.Join(" ", partes);
     }
 }
